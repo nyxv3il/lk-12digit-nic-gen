@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep the uploaded algorithm's deterministic calculations in a client-safe, independently tested helper; it needs no server or stored data.
+- Render the large result list with a fixed-height virtual window to keep generation and scrolling fast on phones.
