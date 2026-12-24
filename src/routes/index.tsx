@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, CalendarIcon, Check, ChevronRight, Copy, Fingerprint, Hash, Info, ListFilter, Search, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, CalendarIcon, Check, ChevronRight, Copy, Fingerprint, Github, Hash, Info, ListFilter, Search, ShieldCheck, X } from "lucide-react";
 import { z } from "zod";
 import { birthdayPrefix, generateIds, searchIds, type Gender } from "@/lib/nic";
 import { format } from "date-fns";
@@ -8,6 +8,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const REPO_URL = "https://github.com/nyxv3il/LK-12Digit-NIC-Validation-Digit-Calc";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ q: z.string().optional() }),
@@ -73,7 +75,10 @@ function Index() {
   return <div className="app-shell">
     <header className="site-header">
       <a href="/" className="wordmark"><span className="brand-symbol"><Fingerprint size={24} /></span><span>nic<span className="wordmark-light"> / generator</span></span></a>
-      <div className="header-tag"><span className="status-dot" /> A little tool. A lot of possibilities.</div>
+      <div className="header-right">
+        <div className="header-tag"><span className="status-dot" /> A little tool. A lot of possibilities.</div>
+        <a className="github-link" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={15} /><span>View on GitHub</span></a>
+      </div>
     </header>
     <main>
       <div className="intro">
@@ -121,6 +126,6 @@ function Index() {
       </div>
       <div className="disclaimer"><Info size={16} /><p>These are algorithm-generated combinations, not verified or officially issued NICs. For exploration and testing only.</p></div>
     </main>
-    <footer className="site-footer"><span>Built around a simple algorithm.</span><span>7 digits in <ArrowRight size={13} /> 10,000 possibilities out</span></footer>
+    <footer className="site-footer"><span>Built around a simple algorithm.</span><div className="footer-right"><span>7 digits in <ArrowRight size={13} /> 10,000 possibilities out</span><a className="footer-repo" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={13} /><span className="repo-name">nyxv3il / LK-12Digit-NIC-Validation-Digit-Calc</span></a></div></footer>
   </div>;
 }
