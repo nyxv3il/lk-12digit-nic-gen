@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateCheckDigit, generateIds, searchIds } from "@/lib/nic";
+import { birthdayPrefix, calculateCheckDigit, generateIds, searchIds } from "@/lib/nic";
 
 describe("Uploaded NIC algorithm", () => {
   it("generates all 10,000 results matching the Python reference", () => {
@@ -19,5 +19,30 @@ describe("Uploaded NIC algorithm", () => {
     expect(searchIds(ids, "200811600002")).toEqual(["200811600002"]);
     expect(searchIds(ids, "  ")).toBe(ids);
     expect(searchIds(ids, "abc")).toEqual([]);
+  });
+});
+
+describe("Birthday prefix", () => {
+  it("uses the zero-padded day of year for Male", () => {
+    expect(birthdayPrefix(new Date(2009, 0, 10), "male")).toBe("2009010");
+    expect(birthdayPrefix(new Date(2009, 0, 1), "male")).toBe("2009001");
+  });
+  it("adds 500 for Female", () => {
+    expect(birthdayPrefix(new Date(2009, 0, 10), "female")).toBe("2009510");
+    expect(birthdayPrefix(new Date(2009, 11, 31), "female")).toBe("2009865");
+  });
+  it("includes February 29 and subsequent days in leap years", () => {
+    expect(birthdayPrefix(new Date(2008, 1, 29), "male")).toBe("2008060");
+    expect(birthdayPrefix(new Date(2008, 2, 1), "female")).toBe("2008561");
+    expect(birthdayPrefix(new Date(2008, 11, 31), "female")).toBe("2008866");
+    expect(birthdayPrefix(new Date(2009, 2, 1), "male")).toBe("2009060");
+  });
+  it("accounts for century leap-year rules", () => {
+    expect(birthdayPrefix(new Date(1900, 2, 1), "male")).toBe("1900060");
+    expect(birthdayPrefix(new Date(2000, 2, 1), "male")).toBe("2000061");
+    expect(birthdayPrefix(new Date(2100, 2, 1), "male")).toBe("2100060");
+  });
+  it("rejects invalid birthdays", () => {
+    expect(() => birthdayPrefix(new Date("invalid"), "male")).toThrow("valid birthday");
   });
 });
