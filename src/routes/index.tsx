@@ -121,7 +121,7 @@ function Index() {
           {copyError && <p role="alert" className="field-error copy-error">{copyError}</p>}
         </section>
       </div>
-      <div className="disclaimer"><Info size={16} /><p>only publicly available information has been used to recreate the algorithm</p></div>
+      <div className="disclaimer"><Info size={16} /><p>only publicly available information has been used to recreate the algorithm and has not violated any legal rules.</p></div>
     </main>
     <footer className="site-footer"><span>Built around a simple algorithm.</span><div className="footer-right"><span>7 digits in <ArrowRight size={13} /> 10,000 possibilities out</span><a className="footer-repo" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={20} /><span className="repo-name">nyxv3il / LK-12Digit-NIC-Validation-Digit-Calc</span></a></div></footer>
   </div>;
