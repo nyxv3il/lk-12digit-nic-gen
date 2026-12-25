@@ -1,26 +1,29 @@
-# Lk 12digit Nic Gen
+# Sri Lanka 12-Digit NIC Check-Digit Validation
 
-I want to put this algorithm in a website, it has a input field to enter the digits and the 10 results of the algorithm will be shown in a scrollable textbox. the scrollable textbox should have a search field to search its content
+A Python toolkit and mathematical specification for calculating and validating the 12th check digit (`C`) in Sri Lanka's National Identity Card (NIC) system (`YYYY DDD SSSS C`).
 
-This project was built with [Lovable](https://lovable.dev).
+---
 
-**Live app**: https://lk-12digit-nic-gen.lovable.app
+## Mathematical Model
 
-## Build with Lovable
+The 12th digit is an integrity check digit generated via a weighted Modulo-11 algorithm over $\mathbb{GF}(11)$.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/41f1b86a-bd42-4d49-8fe6-2dadf39fbfbd).
+Given an 11-digit prefix $d_1, d_2, \dots, d_{11}$ and the positional weight vector $\mathbf{w} = [8, 4, 3, 2, 7, 6, 5, 8, 4, 3, 2]$:
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+1. **Weighted Sum ($S$):**
+   $$S = \sum_{i=1}^{11} w_i d_i$$
 
-## Development
+2. **Check Digit ($C$):**
+   $$C = \Bigl(\bigl(11 - (S \bmod 11)\bigr) \bmod 11\Bigr) \bmod 10$$
+   _(Note: The outer modulo $10$ folds any internal remainder of $10$ down to $0$)._
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+---
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Python Function
+
+```python
+def get_nic_check_digit(prefix_11: str) -> int:
+    weights = [8, 4, 3, 2, 7, 6, 5, 8, 4, 3, 2]
+    weighted_sum = sum(int(digit) * weight for digit, weight in zip(prefix_11, weights))
+    return ((11 - (weighted_sum % 11)) % 11) % 10
 ```

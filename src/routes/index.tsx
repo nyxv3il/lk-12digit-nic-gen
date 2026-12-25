@@ -74,17 +74,14 @@ function Index() {
 
   return <div className="app-shell">
     <header className="site-header">
-      <a href="/" className="wordmark"><span className="brand-symbol"><Fingerprint size={24} /></span><span>nic<span className="wordmark-light"> / generator</span></span></a>
+      <a href="/" className="wordmark"><span>nic<span className="wordmark-light"> / generator</span></span></a>
       <div className="header-right">
-        <div className="header-tag"><span className="status-dot" /> A little tool. A lot of possibilities.</div>
         <a className="github-link" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={20} /><span>View on GitHub</span></a>
       </div>
     </header>
     <main>
       <div className="intro">
-        <div className="eyebrow"><span /> SRI LANKAN NIC TOOLKIT</div>
-        <h1>One prefix.<br className="mobile-break" /> Every possibility<span className="mint-dot">.</span></h1>
-        <p>Turn your birthday and gender into 10,000 NIC combinations.<br className="desktop-break" /> Generate, explore, and find exactly what you’re looking for.</p>
+        <p>The simple algorithm used to generate all 20000 possible valid NICs of a day<br className="desktop-break" /> Generate, explore, and find exactly what you’re looking for.</p>
       </div>
       <div className="workspace">
         <section className="input-card" aria-labelledby="input-heading">
