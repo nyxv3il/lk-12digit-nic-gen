@@ -77,7 +77,7 @@ function Index() {
       <a href="/" className="wordmark"><span className="brand-symbol"><Fingerprint size={24} /></span><span>nic<span className="wordmark-light"> / generator</span></span></a>
       <div className="header-right">
         <div className="header-tag"><span className="status-dot" /> A little tool. A lot of possibilities.</div>
-        <a className="github-link" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={15} /><span>View on GitHub</span></a>
+        <a className="github-link" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={20} /><span>View on GitHub</span></a>
       </div>
     </header>
     <main>
@@ -124,8 +124,8 @@ function Index() {
           {copyError && <p role="alert" className="field-error copy-error">{copyError}</p>}
         </section>
       </div>
-      <div className="disclaimer"><Info size={16} /><p>These are algorithm-generated combinations, not verified or officially issued NICs. For exploration and testing only.</p></div>
+      <div className="disclaimer"><Info size={16} /><p>only publicly available information has been used to recreate the algorithm</p></div>
     </main>
-    <footer className="site-footer"><span>Built around a simple algorithm.</span><div className="footer-right"><span>7 digits in <ArrowRight size={13} /> 10,000 possibilities out</span><a className="footer-repo" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={13} /><span className="repo-name">nyxv3il / LK-12Digit-NIC-Validation-Digit-Calc</span></a></div></footer>
+    <footer className="site-footer"><span>Built around a simple algorithm.</span><div className="footer-right"><span>7 digits in <ArrowRight size={13} /> 10,000 possibilities out</span><a className="footer-repo" href={REPO_URL} target="_blank" rel="noreferrer noopener"><Github size={20} /><span className="repo-name">nyxv3il / LK-12Digit-NIC-Validation-Digit-Calc</span></a></div></footer>
   </div>;
 }
